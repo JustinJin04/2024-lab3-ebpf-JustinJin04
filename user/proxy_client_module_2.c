@@ -44,9 +44,17 @@ int tc_egress_func(struct __sk_buff* skb) {
     if ((void*)(inner_tcp_ptr + 1) > data_end_ptr) {
       return TC_ACT_OK;
     }
+    int ret = find_proxy_rule(inner_protocol, inner_ip_ptr->addrs.saddr, inner_tcp_ptr->source);
+    if(ret != 1){
+      return TC_ACT_OK;
+    }
   } else if (inner_protocol == 0x11) {
     struct udphdr* inner_udp_ptr = (struct udphdr*)(inner_ip_ptr + 1);
     if ((void*)(inner_udp_ptr + 1) > data_end_ptr) {
+      return TC_ACT_OK;
+    }
+    int ret = find_proxy_rule(inner_protocol, inner_ip_ptr->addrs.saddr, inner_udp_ptr->source);
+    if(ret != 1){
       return TC_ACT_OK;
     }
   } else {
