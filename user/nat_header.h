@@ -28,7 +28,7 @@ typedef struct NatValue {
 
 struct {
   __uint(type, BPF_MAP_TYPE_HASH);
-  __uint(max_entries, 20);
+  __uint(max_entries, 40);
   __type(key, NatKey);
   __type(value, NatValue);
   __uint(pinning, LIBBPF_PIN_BY_NAME);
@@ -36,7 +36,7 @@ struct {
 
 struct {
   __uint(type, BPF_MAP_TYPE_HASH);
-  __uint(max_entries, 20);
+  __uint(max_entries, 40);
   __type(key, NatValue);
   __type(value, NatKey);
   __uint(pinning, LIBBPF_PIN_BY_NAME);

@@ -24,7 +24,7 @@ typedef struct ProxyRule {
 
 struct {
   __uint(type, BPF_MAP_TYPE_HASH);
-  __uint(max_entries, 20);
+  __uint(max_entries, 40);
   __type(key, ProxyRule);
   __type(value, __u8);
   __uint(pinning, LIBBPF_PIN_BY_NAME);
@@ -98,7 +98,7 @@ typedef struct ProxyServerValue {
 
 struct {
   __uint(type, BPF_MAP_TYPE_HASH);
-  __uint(max_entries, 20);
+  __uint(max_entries, 40);
   __type(key, ProxyServerKey);
   __type(value, ProxyServerValue);
   __uint(pinning, LIBBPF_PIN_BY_NAME);
@@ -106,7 +106,7 @@ struct {
 
 struct {
   __uint(type, BPF_MAP_TYPE_HASH);
-  __uint(max_entries, 20);
+  __uint(max_entries, 40);
   __type(key, ProxyServerValue);
   __type(value, ProxyServerKey);
   __uint(pinning, LIBBPF_PIN_BY_NAME);
